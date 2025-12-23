@@ -1,0 +1,22 @@
+[ApiController]
+[Route("api/[controller]")]
+public class ContactController : ControllerBase
+{
+    [HttpPost]
+    public IActionResult SubmitContact([FromBody] ContactForm form)
+    {
+        if (ModelState.IsValid)
+        {
+            // Save to database or send email
+            return Ok(new { message = "Message received!" });
+        }
+        return BadRequest(ModelState);
+    }
+}
+
+public class ContactForm
+{
+    public string Name { get; set; }
+    public string Email { get; set; }
+    public string Message { get; set; }
+}
